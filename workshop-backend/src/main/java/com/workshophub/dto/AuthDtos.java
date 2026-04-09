@@ -1,0 +1,43 @@
+package com.workshophub.dto;
+
+import jakarta.validation.constraints.*;
+import lombok.*;
+
+public class AuthDtos {
+
+    @Data @NoArgsConstructor @AllArgsConstructor
+    public static class LoginRequest {
+        @Email @NotBlank
+        private String email;
+        @NotBlank
+        private String password;
+    }
+
+    @Data @NoArgsConstructor @AllArgsConstructor
+    public static class RegisterRequest {
+        @NotBlank @Size(max = 100)
+        private String name;
+        @Email @NotBlank
+        private String email;
+        @NotBlank @Size(min = 6)
+        private String password;
+    }
+
+    @Data @NoArgsConstructor @AllArgsConstructor
+    public static class AuthResponse {
+        private String token;
+        private String type = "Bearer";
+        private Long id;
+        private String name;
+        private String email;
+        private String role;
+
+        public AuthResponse(String token, Long id, String name, String email, String role) {
+            this.token = token;
+            this.id = id;
+            this.name = name;
+            this.email = email;
+            this.role = role;
+        }
+    }
+}
